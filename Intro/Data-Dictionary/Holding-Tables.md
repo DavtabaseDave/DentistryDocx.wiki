@@ -1,6 +1,6 @@
 [[_TOC_]]
 
-**NB: this page must be copied to https://bitbucket.org/lubsit/fad_wiki/wiki/Holding%20Tables after
+**NB: this page must be copied to https://github.com/DavtabaseDave/DentistryDocx/wiki/Holding-Tabless after
 any edits so that Dentistry are kept up to date**
 
 # SSIS Import Holding Tables
@@ -141,19 +141,30 @@ Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_gi
 
 # XSLX Import Holding Tables
 
-These table are *NOT* standard user visible, they are for administrative use only. They are intended for importing data from XLSX files before being transformed into user visible tables. Unlike normal tables they don't have Primary Keys as the data is not guaranteed to be in any "normal" form. Also, as the importer program may include the odd blank row all the fields must be null-able :(
+These table are *NOT* standard user visible, they are for administrative use only. They are
+intended for importing data from XLSX files before being transformed into user visible tables.
+
+Unlike normal tables they don't have Primary Keys as the data is not guaranteed to be in any
+"normal" form. Also, as the importer program may include the odd blank row all the fields must be null-able :(
+
+**The Spreadsheet should contain only a single worksheet with the same name as the tables below
+apart from a trailing dollar sign which should be omitted.**
 
 ## A2L_Passlist$
 
 Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_git/FAD-SSDT?path=%2FFAD%2Fdbo%2FTables%2FA2L_Passlist_.sql&version=GBmaster)
-*ALL* of these columns must be present in the spreadsheet otherwise the import will fail
+*ALL* of these columns must be present in the spreadsheet otherwise the import will fail.
+The column names must be as they appear here
+**Ensure that the Banner ID column is formatted as text in Excel – if not ensure
+that the whole column is formatted as text and resave the file before proceeding.**
+
 
 | Attribute | DataType | Data Length | Allow Nulls? | Notes |
 |-----------|----------|--------------|--------------|--------------|
-| First Name	| nvarchar	| 255 | Yes	|
+| First Name	| nvarchar	| 255 | Yes	|  
 | Surname	| nvarchar	| 255 | Yes	|
 | UCAS ID	| float	| |Yes	|
-| Banner ID	| nvarchar	| 255 | Yes	|
+| Banner ID	| nvarchar	| 255 | Yes	| This column must be formatted as text |
 | Route	| float	| |Yes	|
 | Course Code	| nvarchar	| 255 | Yes	|
 | Programme	| nvarchar	| 255 | Yes	|
@@ -161,12 +172,18 @@ Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_gi
 | Study Skills Pass	| nvarchar	| 255 | Yes	|
 | Subject Mark	| nvarchar	| 255 | Yes	|
 | A2L Pass	| nvarchar	| 255 | Yes	|
-| pidm	| int	| | Yes	| set by import routine |
+| pidm	| int	| | Yes	| set by import routine, not part of XLSX |
 
 ## Academic_Scores$
 
 Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_git/FAD-SSDT?path=%2FFAD%2Fdbo%2FTables%2FAcademic_Scores_.sql&version=GBmaster)
-*ALL* of these columns must be present in the spreadsheet otherwise the import will fail
+*ALL* of these columns must be present in the spreadsheet otherwise the import will fail.
+The column names must be as they appear here
+**VITAL**: Using Find and replace (CTRL+H) in Excel, delete every parenthesis and square
+bracket from the column names row. The import won't work if any of these are present
+in column names.
+**VITAL: First ensure that all columns (except PIDM & Total) are formatted as text in Excel –
+if not ensure that they are formatted as text and resave the file before proceeding.**
 
 | Attribute | DataType | Data Length | Allow Nulls? | Notes |
 |-----------|----------|--------------|--------------|--------------|
@@ -203,11 +220,14 @@ Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_gi
 
 Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_git/FAD-SSDT?path=%2FFAD%2Fdbo%2FTables%2FAll_MMI_Rankings_.sql&version=GBmaster)
 
-*ALL* of these columns must be present in the spreadsheet otherwise the import will fail
+*ALL* of these columns must be present in the spreadsheet otherwise the import will fail.
+The column names must be as they appear here
+**Ensure that the Candidate_number column is formatted as text in Excel – if not ensure
+that the whole column is formatted as text and resave the file before proceeding.**
 
 | Attribute | DataType | Data Length | Allow Nulls? | Notes |
 |-----------|----------|--------------|--------------|--------------|
-| Candidate_number	| nvarchar	| 255	| Yes	|
+| Candidate_number	| nvarchar	| 255	| Yes	| This column must be formatted as text
 | Candidate_Name	| nvarchar	| 255	| Yes	|
 | Course	| nvarchar	| 255	| Yes	|
 | Cohort_Ranked_In	| nvarchar	| 255	| Yes	|
@@ -238,18 +258,21 @@ Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_gi
 
 XLSX import table for BMAT Scores. Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_git/FAD-SSDT?path=%2FFAD%2Fdbo%2FTables%2FBMAT_Scores_.sql&version=GBmaster)
 
-*ALL* of these columns must be present in the spreadsheet otherwise the import will fail
+*ALL* of these columns must be present in the spreadsheet otherwise the import will fail.
+The column names must be as they appear here
+**Ensure that the BannerID column is formatted as text in Excel – if not ensure
+that the whole column is formatted as text and resave the file before proceeding.**
 
 | Attribute | DataType | Data Length | Allow Nulls? | Notes |
 |-----------|----------|--------------|--------------|--------------|
 | Centre Number	| nvarchar	| 255 | Yes	|
 | Centre Name	| nvarchar	| 255 | Yes	|
 | CandidateID	| nvarchar	| 255 | Yes	|
-| BannerID	| nvarchar	| 255 | Yes	|
+| BannerID	| nvarchar	| 255 | Yes	|This column must be formatted as text
 | Forenames	| nvarchar	| 255 | Yes	|
 | Surname	| nvarchar	| 255 | Yes	|
 | Test	| nvarchar	| 255 | Yes	|
-| Date of Birth	| datetime |	| Yes	|
+| Date of Birth	| datetime |	| Yes	| This column must be formatted as a short date<br />i.e. "*14/03/2001, locale: English (U.K.)"
 | Gender	| nvarchar	| 255 | Yes	|
 | Special Considerations	| nvarchar	| 255 | Yes	|
 | Section Yes Score	| float	| | Yes	|
@@ -271,12 +294,16 @@ XLSX import table for BMAT Scores. Full source [here](https://universityofleeds.
 
 XLSX import table for DHDT_RejFdbkLetter$. Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_git/FAD-SSDT?path=%2FFAD%2Fdbo%2FTables%2FDHDT_RejFdbkLetter_.sql&version=GBmaster)
 
-*ALL* of these columns must be present in the spreadsheet otherwise the import will fail
+*ALL* of these columns must be present in the spreadsheet otherwise the import will fail.
+The column names must be as they appear here
+**Ensure that the STUDENT_ID and PERSONAL_ID columns are formatted as text in Excel – if not ensure
+that the whole column is formatted as text and resave the file before proceeding.**
+
 
 | Attribute | DataType | Data Length | Allow Nulls? | Notes |
 |-----------|----------|--------------|--------------|--------------|
-| PERSONAL_ID	| nvarchar	| 255 | Yes	|
-| STUDENT_ID	| nvarchar	| 255 | Yes	|
+| PERSONAL_ID	| nvarchar	| 255 | Yes	|This column must be formatted as text
+| STUDENT_ID	| nvarchar	| 255 | Yes	|This column must be formatted as text
 | STUDENT_FIRST_NAME	| nvarchar	| 255 | Yes	|
 | STUDENT_LAST_NAME	| nvarchar	| 255 | Yes	|
 | EMAIL_ADDRESS	| nvarchar	| 255 | Yes	|
@@ -295,7 +322,10 @@ XLSX import table for DHDT_RejFdbkLetter$. Full source [here](https://university
 
 XLSX import table for IFY applicants..  Also used for importing ISFY and PHE applicants Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_git/FAD-SSDT?path=%2FFAD%2Fdbo%2FTables%2FIFY_.sql&version=GBmaster)
 
-*ALL* of these columns must be present in the spreadsheet otherwise the import will fail
+*ALL* of these columns must be present in the spreadsheet otherwise the import will fail.
+The column names must be as they appear here
+**Ensure that the STUDENT_ID and PERSONAL_ID columns are formatted as text in Excel – if not ensure
+that the whole column is formatted as text and resave the file before proceeding.**
 
 | Attribute | DataType | Data Length | Allow Nulls? | Notes |
 |-----------|----------|--------------|--------------|--------------|
@@ -303,10 +333,10 @@ XLSX import table for IFY applicants..  Also used for importing ISFY and PHE app
 | TERM_CODE_KEY	| float	| | Yes	|
 | SELECTOR_CENTRE_CODE	| nvarchar	| 255 | Yes	|
 | LEVEL_CODE	| nvarchar	| 255 | Yes	|
-| PERSONAL_ID	| nvarchar	| 255 | Yes	|
+| PERSONAL_ID	| nvarchar	| 255 | Yes	|This column must be formatted as text
 | SCHEME_CODE	| nvarchar	| 255 | Yes	|
 | UCAS_ID_KEY	| nvarchar	| 255 | Yes	|
-| STUDENT_ID	| nvarchar	| 255 | Yes	|
+| STUDENT_ID	| nvarchar	| 255 | Yes	|This column must be formatted as text
 | STUDENT_LAST_NAME	| nvarchar	| 255 | Yes	|
 | STUDENT_FIRST_NAME	| nvarchar	| 255 | Yes	|
 | EMAIL_ADDRESS	| nvarchar	| 255 | Yes	|
@@ -337,34 +367,57 @@ XLSX import table for IFY applicants..  Also used for importing ISFY and PHE app
 ## MMI_Decisions$
 Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_git/FAD-SSDT?path=%2FFAD%2Fdbo%2FTables%2FMMI_Decisions_.sql&version=GBmaster)
 
+*ALL* of these columns must be present in the spreadsheet otherwise the import will fail.
+The column names must be as they appear here
+**Ensure that the STUDENT_ID columns is formatted as text in Excel – if not ensure
+that the whole column is formatted as text and resave the file before proceeding.**
+
 | Attribute | DataType | Data Length | Allow Nulls? | Notes |
 |-----------|----------|--------------|--------------|--------------|
 | ID	| float	| Yes	| 	| 
-| Student ID	| nvarchar	| 255 | Yes	| 	
+| Student ID	| nvarchar	| 255 | Yes	| This column must be formatted as text
 | Applicant Name	| nvarchar	| 255 | Yes	| 	| 
 | MMI Decision	| nvarchar	| 255 | Yes	| 	| 
 | CourseFor	| nvarchar	| 255 | Yes	| 	| 
-| pidm	| int	|| Yes	| set by importing script	| 
+| pidm	| int	|| Yes	| set by import routine, not part of XLSX	| 
 
 ## MMI_Schedule$
 Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_git/FAD-SSDT?path=%2FFAD%2Fdbo%2FTables%2FMMI_Schedule_.sql&version=GBmaster)
 
-| Attribute | DataType | Data Length | Allow Nulls? |
-|-----------|----------|--------------|--------------|
-| Student ID	| nvarchar	| 255 | Yes	|
+*ALL* of these columns must be present in the spreadsheet otherwise the import will fail.
+The column names must be as they appear here
+**Ensure that the STUDENT_ID columns is formatted as text in Excel – if not ensure
+that the whole column is formatted as text and resave the file before proceeding.**
+Also, the Date column should be formatted as a date (if it won’t format automatically 
+use “search and replace” to change something like “Thursday, 07 February 2019” to “7/Feb/19”)
+and the Time column as time.
+NB: if it’s not the S_ID/Dates will cause the import to fail
+Also, remove any internal “ID” columns
+
+| Attribute | DataType | Data Length | Allow Nulls? | Notes |
+|-----------|----------|--------------|--------------|--------------|
+| Student ID	| nvarchar	| 255 | Yes	|This column must be formatted as text
 | Firstname	| nvarchar	| 255 | Yes	|
 | Surname	| nvarchar	| 255 | Yes	|
-| Date	| datetime |	| Yes	|
-| Time	| datetime |	| Yes	|
+| Date	| datetime |	| Yes	|This column must be formatted as a short date<br />i.e. "*14/03/2001, locale: English (U.K.)"
+| Time	| datetime |	| Yes	|This column must be formatted as a short date<br />i.e. "*13:30:55, locale: English (U.K.)"
 | Colour	| nvarchar	| 255 | Yes	|
 | Number	| float |	| Yes	|
 
 ## Practique_finalscores$
 Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_git/FAD-SSDT?path=%2FFAD%2Fdbo%2FTables%2FPractique_finalscores_.sql&version=GBmaster)
 
-| Attribute | DataType | Data Length | Allow Nulls? |
-|-----------|----------|--------------|--------------|
-| Student_ID	| nvarchar	| 255 | Yes	|
+*ALL* of these columns must be present in the spreadsheet otherwise the import will fail.
+The column names must be as they appear here
+**Ensure that the STUDENT_ID columns is formatted as text in Excel – if not ensure
+that the whole column is formatted as text and resave the file before proceeding.**
+
+Also, remove any internal “ID” columns. For those that are missing that are non-essential
+(such as candidate number) can simply be added as a heading alone.
+
+| Attribute | DataType | Data Length | Allow Nulls? | Notes |
+|-----------|----------|--------------|--------------|--------------|
+| Student_ID	| nvarchar	| 255 | Yes	|This column must be formatted as text
 | Name	| nvarchar	| 255 | Yes	|
 | LS_1stScorer	| float	| | Yes	|
 | LS_2ndScorer	| nvarchar	| 255 | Yes	|
@@ -392,9 +445,14 @@ Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_gi
 ## Reject_post_MMI$
 Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_git/FAD-SSDT?path=%2FFAD%2Fdbo%2FTables%2FReject_post_MMI_.sql&version=GBmaster)
 
-| Attribute | DataType | Data Length | Allow Nulls? |
-|-----------|----------|--------------|--------------|
-| Candidate number	| nvarchar	| 255 | Yes	| 	| 	|
+*ALL* of these columns must be present in the spreadsheet otherwise the import will fail.
+The column names must be as they appear here
+**Ensure that the Candidate_number column is formatted as text in Excel – if not ensure
+that the whole column is formatted as text and resave the file before proceeding.**
+
+| Attribute | DataType | Data Length | Allow Nulls? | Notes |
+|-----------|----------|--------------|--------------|--------------|
+| Candidate number	| nvarchar	| 255 | Yes	| 	This column must be formatted as text	|
 | Candidate Name	| nvarchar	| 255 | Yes	| 	| 	|
 | Course	| nvarchar	| 255 | Yes	| 	| 	|
 | Mean Task	| float	| | Yes	| 	| 	|
@@ -418,20 +476,32 @@ Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_gi
 ## ResultsSheet$
 Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_git/FAD-SSDT?path=%2FFAD%2Fdbo%2FTables%2FResultsSheet_.sql&version=GBmaster)
 
-| Attribute | DataType | Data Length | Allow Nulls? |
-|-----------|----------|--------------|--------------|
+*ALL* of these columns must be present in the spreadsheet otherwise the import will fail.
+The column names must be as they appear here
+**Ensure that the Student ID and UCAS ID columns are formatted as text in Excel – if not ensure
+that the whole column is formatted as text and resave the file before proceeding.**
+
+**If the XLSX has been protected with a password, open it and copy and paste the data &
+column headings into a new workbook as the import wizard cannot cope with a protected
+XLSX. Name the worksheet “ResultsSheet”**
+
+Also, the Date column should be formatted as a date (if it won’t format automatically 
+use “search and replace” to change something like “Thursday, 07 February 2019” to “7/Feb/19”)
+
+| Attribute | DataType | Data Length | Allow Nulls? | Notes |
+|-----------|----------|--------------|--------------|--------------|
 | Selector Centre	| nvarchar	| 255 | Yes	| 	| 	|  |
 | Faculty	| nvarchar	| 255 | Yes	| 		| 	|  |
 | School	| nvarchar	| 255 | Yes	| 	| 	|  |
 | Year	| nvarchar	| 255 | Yes	| 	| 	|  |
-| Level	| nvarchar	| 255 | Yes	| 	| 	|  |
+| Level	| nvarchar	| 255 | Yes	| This column must be formatted as text	| 	|  |
 | Fee Code	| nvarchar	| 255 | Yes	| 	| 	|  |
 | Surname	| nvarchar	| 255 | Yes	| 	| 	|  |
 | First Name	| nvarchar	| 255 | Yes	| 	| 	|  |
-| DoB	| datetime |	| Yes	| 	| 	|  |
-| Student ID	| nvarchar	| 255 | Yes	| 	| 	|  |
-| UCAS ID	| nvarchar	| 255 | Yes	| 	| 	|  |
-| App Number	| nvarchar	| 255 | Yes	| 	| 	|  |
+| DoB	| datetime |	| Yes	| This column must be formatted as a short date<br />i.e. "*14/03/2001, locale: English (U.K.)"	| 	|  |
+| Student ID	| nvarchar	| 255 | Yes	| This column must be formatted as text	| 	|  |
+| UCAS ID	| nvarchar	| 255 | Yes	| This column must be formatted as text	| 	|  |
+| App Number	| nvarchar	| 255 | Yes	| This column must be formatted as text	| 	|  |
 | Course	| nvarchar	| 255 | Yes	| 	| 	|  |
 | Course Desc	| nvarchar	| 255 | Yes	| 	| 	|  |
 | Dec Code	| nvarchar	| 255 | Yes	| 	| 	|  |
@@ -440,7 +510,7 @@ Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_gi
 | Conf Rep	| nvarchar	| 255 | Yes	| 	| 	|  |
 | Full Offer Text	| nvarchar	| 255 | Yes	| 	| 	|  |
 | Condition Code	| nvarchar	| 255 | Yes	| 	| 	|  |
-| App date	| datetime |	| Yes	| 	| 	|  |
+| App date	| datetime |	| Yes	| This column must be formatted as a short date<br />i.e. "*14/03/2001, locale: English (U.K.)"	| 	|  |
 | Age Yesst Oct	| nvarchar	| 255 | Yes	| 	| 	|  |
 | Late App	| nvarchar	| 255 | Yes	| 	| 	|  |
 | IELTS	| nvarchar	| 255 | Yes	| 	| 	|  |
@@ -458,12 +528,17 @@ Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_gi
 ## UCAS_Scores$
 Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_git/FAD-SSDT?path=%2FFAD%2Fdbo%2FTables%2FUCAS_Scores_.sql&version=GBmaster)
 
-| Attribute | DataType | Data Length | Allow Nulls? |
-|-----------|----------|--------------|--------------|
+*ALL* of these columns must be present in the spreadsheet otherwise the import will fail.
+The column names must be as they appear here
+**Ensure that the STUDENT_ID and PERSONAL_ID columns are formatted as text in Excel – if not ensure
+that the whole column is formatted as text and resave the file before proceeding.**
+
+| Attribute | DataType | Data Length | Allow Nulls? | Notes |
+|-----------|----------|--------------|--------------|--------------|
 | STUDENT_LAST_NAME	| nvarchar	| 255 | Yes	| 	| 	|
 | STUDENT_FIRST_NAME	| nvarchar	| 255 | Yes	| 	| 	|
-| PERSONAL_ID	| float	| | Yes	| 	| 	|
-| STUDENT_ID	| nvarchar	| 255 | Yes	| 	| 	|
+| PERSONAL_ID	| float	| | Yes	| This column must be formatted as text	| 	|
+| STUDENT_ID	| nvarchar	| 255 | Yes	| This column must be formatted as text	| 	|
 | ETHNICITY_DESCRIPTION	| nvarchar	| 255 | Yes	| 	| 	|
 | GENDER	| nvarchar	| 255 | Yes	| 	| 	|
 | Life Experience and Social Awareness	| nvarchar	| 255 | Yes	| 	| 	|
@@ -472,4 +547,4 @@ Full source [here](https://universityofleeds.visualstudio.com/FAD/FAD%20Team/_gi
 | Interests and Achievements	| nvarchar	| 255 | Yes	| 	| 	|
 | GLOBAL	| nvarchar	| 255 | Yes	| 	| 	|
 | Overall Score (minus Global)	| nvarchar	| 255 | Yes	| 	| 	|
-| F13	| nvarchar	| 255 | Yes	| 	| 	|
+| F13	| nvarchar	| 255 | Yes	| This is only here as the import wizard insisted on creating it	| 	|
